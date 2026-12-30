@@ -37,4 +37,7 @@ const ADS=[
   role:ROLE,tools:'Claude Code, AI image and video models, AI voice-over, HyperFrames.',
   process:'A three-minute explainer that alternates 3D medical shots and realistic UGC. One color always means the problem, another always means the product.'}
 ];
-const LINKS=[['Message me on LinkedIn','https://www.linkedin.com/in/tojo-andrianina/']];
+const LINKS=[
+ ['zr.tojo.andrianina@gmail.com','mailto:zr.tojo.andrianina@gmail.com'],
+ ['WhatsApp +261 34 29 873 17','https://wa.me/261342987317'],
+ ['LinkedIn','https://www.linkedin.com/in/tojo-andrianina/']];
