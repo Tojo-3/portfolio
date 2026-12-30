@@ -1,7 +1,7 @@
 // Edit texts here. Add  result:"..."  to an ad to show a Result line.
 const CHAPTERS=[
- {id:'drama',label:'Drama',t:0},{id:'2d',label:'2D animation',t:0},{id:'objects',label:'Talking objects',t:0},
- {id:'medical',label:'3D medical',t:0},{id:'ugc',label:'UGC',t:0},{id:'vsl',label:'VSL',t:0},{id:'3d',label:'3D animation',t:0}];
+ {id:'drama',label:'Drama',t:18.543},{id:'2d',label:'2D animation',t:22.987},{id:'objects',label:'Talking objects',t:27.432},
+ {id:'medical',label:'3D medical',t:31.876},{id:'ugc',label:'UGC',t:36.321},{id:'vsl',label:'VSL',t:40.765},{id:'3d',label:'3D animation',t:45.21}];
 const ROLE='Concept, script, art direction, AI production and edit.';
 const ADS=[
  {id:'06-tredvik-pixar',style:'3D animation',title:'The Coupon Guy',meta:'Tredvik, knee sleeves. US, English.',
@@ -16,7 +16,10 @@ const ADS=[
   goal:'Show why a basic brace slides down, and what a better build changes.',
   role:ROLE,tools:'Claude Code, Nano Banana, ElevenLabs, Suno.',
   process:'A fast 3D explainer with one fact per shot and a mailman as the test subject. Knee direction and product details were checked on every still before animation.'},
- {id:'02-titanox-clay',style:'Claymation',title:'TITLE_TBD',meta:'Titanox, titanium cookware. US, English.',goal:'TBD',role:ROLE,tools:'TBD',process:'TBD'},
+ {id:'02-titanox-clay',style:'Claymation',title:'We Cut a Pan in Half',meta:'Titanox, titanium cookware. US, English.',
+  goal:'Make people look twice at their scratched non-stick pan, then show coating-free titanium as the way out.',
+  role:ROLE,tools:'AI image, video and voice models.',
+  process:'One handmade clay kitchen from first shot to last, so the technical part stays fun to watch. Layers, scratches and food contact are each shown in a single close-up.'},
  {id:'03-miro-ugc',style:'UGC',title:'Is It a Scam?',meta:'Miroclean, cleaning cloth. France, French.',
   goal:'Turn the most common doubt, "this ad promises too much", into the whole ad.',
   role:ROLE,tools:'Claude Code, Nano Banana, Muse Video.',
@@ -25,7 +28,10 @@ const ADS=[
   goal:'Name a problem many women have but rarely hear explained.',
   role:ROLE,tools:'Claude Code, Gemini Omni, HyperFrames, Suno.',
   process:'A podcast-style confession with an AI host, kinetic captions and 38 inserts to keep the pace up for two minutes.'},
- {id:'04-fittabella-2d',style:'2D animation',title:'TITLE_TBD',meta:'Fittabella. Italy, Italian.',goal:'TBD',role:ROLE,tools:'TBD',process:'TBD'},
+ {id:'04-fittabella-2d',style:'2D animation',title:'Same Plate, Different Legs',meta:'Fittabella, textured leggings. Italy, Italian.',
+  goal:'Explain cellulite through blood circulation instead of blaming diet or exercise.',
+  role:ROLE,tools:'AI image, video and voice models.',
+  process:'Two friends eat the same meal, then the story moves under the skin with simple 2D cutaways. A tight sage and coral palette holds the character, the anatomy and the product together.'},
  {id:'08-fennko-vsl',style:'VSL',title:'What Happens Under the Skin',meta:'Fennko, face cream. Canada, Quebec French.',
   goal:'Explain the product to women over 55 who want an alternative to injections.',
   role:ROLE,tools:'Claude Code, AI image and video models, AI voice-over, HyperFrames.',
