@@ -68,6 +68,7 @@ section h2{font-size:clamp(1.9rem,4.2vw,3.1rem)}
  .strip{height:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
  .strip div,.strip div:first-child,.strip div:last-child{margin:0;clip-path:none;aspect-ratio:4/5}
  .strip div:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/10}
+ .strip div:last-child:nth-child(odd) video{object-position:50% 25%}
  .reel .wrap,.ad{grid-template-columns:1fr}
  .reel .player,.ad .player{max-width:380px;margin-inline:auto}.reelbox{order:-1;width:100%;max-width:380px;margin-inline:auto}
  .ad dl{grid-template-columns:1fr;gap:2px}.ad dd{margin-bottom:12px}
