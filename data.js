@@ -1,7 +1,7 @@
 // Edit texts here. Add  result:"..."  to an ad to show a Result line.
-const CHAPTERS=[
- {id:'drama',label:'Drama',t:18.543},{id:'2d',label:'2D animation',t:22.987},{id:'objects',label:'Talking objects',t:27.432},
- {id:'medical',label:'3D medical',t:31.876},{id:'ugc',label:'UGC',t:36.321},{id:'vsl',label:'VSL',t:40.765},{id:'3d',label:'3D animation',t:45.21}];
+const STYLES=[
+ {id:'drama',label:'Drama'},{id:'2d',label:'2D animation'},{id:'objects',label:'Talking objects'},
+ {id:'medical',label:'3D medical'},{id:'ugc',label:'UGC'},{id:'vsl',label:'VSL'},{id:'3d',label:'3D animation'}];
 const ROLE='Concept, script, art direction, AI production and edit.';
 const ADS=[
  {id:'06-tredvik-pixar',style:'3D animation',title:'The Coupon Guy',meta:'Tredvik, knee sleeves. US, English.',

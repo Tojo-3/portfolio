@@ -1,19 +1,20 @@
 const $=s=>document.querySelector(s),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const pauseOthers=v=>document.querySelectorAll('video.player').forEach(o=>o!==v&&o.pause());
+const pauseOthers=v=>document.querySelectorAll('video.player').forEach(o=>{if(o!==v&&!o.paused){o.pause();if(o.id==='reelv')held=true}});
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 
-for(const c of CHAPTERS){
+for(const c of STYLES){
   const v=el('video',{src:`assets/video/loop-${c.id}.mp4`,poster:`assets/posters/loop-${c.id}.jpg`,muted:true,loop:true,playsInline:true,autoplay:!calm,preload:'metadata'});
-  const a=el('a',{href:'#reel'},v,el('span',{textContent:c.label}));
-  a.onclick=()=>jump(c); $('#strip').append(a);
-  const b=el('button',{type:'button',onclick:()=>jump(c)},c.label,el('span',{textContent:mmss(c.t)}));
-  c.btn=b; $('#chapters').append(el('li',{},b));
+  $('#strip').append(el('div',{},v,el('span',{textContent:c.label})));
 }
-const reel=$('#reelv');
-function jump(c){const go=()=>{reel.currentTime=c.t;reel.play().catch(()=>{})};reel.readyState?go():(reel.addEventListener('loadedmetadata',go,{once:true}),reel.load())}
-reel.addEventListener('timeupdate',()=>{const cur=CHAPTERS.filter(c=>c.t<=reel.currentTime+.05).pop();CHAPTERS.forEach(c=>c.btn.setAttribute('aria-current',c===cur))});
-reel.addEventListener('play',()=>pauseOthers(reel));
+// showreel: plays muted in a loop while on screen, browsers only allow sound after a click
+const reel=$('#reelv'),sound=$('#sound');
+let held=calm; if(calm){reel.autoplay=false;reel.pause()}
+new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!held&&reel.paused)reel.play().catch(()=>{})}else if(!reel.paused){reel.pause();held=false}},{threshold:.25}).observe(reel);
+const label=()=>sound.hidden=!reel.muted;
+sound.onclick=()=>{reel.muted=false;reel.currentTime=0;held=false;pauseOthers(reel);reel.play().catch(()=>{})};
+reel.addEventListener('volumechange',()=>{label();if(!reel.muted)pauseOthers(reel)});
+reel.addEventListener('play',()=>{if(!reel.muted)pauseOthers(reel)});
 
 for(const ad of ADS){
   const full=`assets/video/${ad.id}.mp4`,n=ad.id.slice(0,2);
